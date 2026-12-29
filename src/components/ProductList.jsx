@@ -27,13 +27,19 @@ function ProductList() {
     <section id="products">
       <h2>Our Products</h2>
 
+      <p>Total products: {products.length}</p>
+
       <div className="products">
-        {products.map((product) => (
-          <ProductCard
-            key={product.id}
-            product={product}
-          />
-        ))}
+        {products.length > 0 ? (
+          products.map((product) => (
+            <ProductCard
+              key={product.id}
+              product={product}
+            />
+          ))
+        ) : (
+          <p>No products available.</p>
+        )}
       </div>
     </section>
   );
